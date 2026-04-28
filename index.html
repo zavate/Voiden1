@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voiden — More Customers For Your Local Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: #0B0D17;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ─── NAV (dark bg → white text) ─── */
+nav {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  height: 70px;
+  border-bottom: 1px solid #1E2035;
+  position: sticky;
+  top: 0;
+  background: rgba(11,13,23,0.95);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  height: 100%;
+}
+
+.logo { font-size: 18px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.5px; }
+.logo span { color: #8B6FFA; }
+
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #A0A8C0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: #FFFFFF; }
+
+.nav-btn {
+  background: #7B5CFA;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  padding: 10px 22px;
+  border-radius: 8px;
+  transition: background 0.2s !important;
+}
+
+.nav-btn:hover { background: #9B84FB !important; }
+
+/* ─── HERO (dark bg → white text) ─── */
+.hero {
+  background: #0B0D17;
+  padding: 0;
+  border-bottom: 1px solid #1E2035;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 64px;
+  align-items: center;
+  padding: 96px 40px 80px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,92,250,0.14) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(123,92,250,0.12);
+  border: 1px solid rgba(123,92,250,0.35);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #B8A0FF;
+  margin-bottom: 32px;
+}
+
+.badge-dot {
+  width: 6px; height: 6px;
+  background: #8B6FFA;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -2.5px;
+  color: #FFFFFF;
+  max-width: 800px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: up 0.7s 0.1s forwards;
+}
+
+.hero h1 .accent { color: #9B84FB; }
+
+.hero p {
+  font-size: 18px;
+  font-weight: 400;
+  color: #8A92B0;
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: up 0.7s 0.2s forwards;
+}
+
+.hero p strong { color: #FFFFFF; font-weight: 600; }
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+  opacity: 0;
+  animation: up 0.7s 0.3s forwards;
+}
+
+.btn-purple {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #7B5CFA;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px 30px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.btn-purple:hover {
+  background: #9B84FB;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(123,92,250,0.4);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 15px 30px;
+  border-radius: 10px;
+  border: 1px solid #2A2D45;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-ghost:hover { border-color: rgba(123,92,250,0.5); background: rgba(123,92,250,0.08); }
+
+/* STATS BAR (dark bg → white text) */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #1E2035;
+  border: 1px solid #1E2035;
+  border-radius: 14px;
+  overflow: hidden;
+  opacity: 0;
+  animation: up 0.7s 0.4s forwards;
+}
+
+.stat-cell {
+  background: #10121E;
+  padding: 28px 24px;
+}
+
+.stat-n {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.stat-n .acc { color: #9B84FB; }
+
+.stat-l {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6A72A0;
+  line-height: 1.4;
+}
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── MARQUEE (purple bg → white text) ─── */
+.marquee {
+  background: #7B5CFA;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: scroll 20s linear infinite;
+}
+
+.marquee-item {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  padding: 0 40px;
+}
+
+.marquee-item::after { content: ' ★'; opacity: 0.6; margin-left: 4px; }
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── SECTION DEFAULTS ─── */
+.section-dark {
+  background: #0B0D17;
+  padding: 0;
+  border-bottom: 1px solid #1E2035;
+}
+
+.section-dark .container {
+  padding: 96px 40px;
+}
+
+.section-mid {
+  background: #10121E;
+  padding: 0;
+  border-bottom: 1px solid #1E2035;
+}
+
+.section-mid .container {
+  padding: 96px 40px;
+}
+
+/* Section labels on dark backgrounds */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1.5px solid #9B84FB;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #B8A0FF;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.h2-dark {
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  color: #FFFFFF;
+  max-width: 680px;
+  margin-bottom: 14px;
+}
+
+.h2-dark .acc { color: #9B84FB; }
+
+.sub-dark {
+  font-size: 16px;
+  font-weight: 400;
+  color: #6A72A0;
+  max-width: 540px;
+  line-height: 1.75;
+  margin-bottom: 52px;
+}
+
+/* Center headers from Problem section downward */
+.section-dark .container,
+.section-mid .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.section-dark .container .grid-4,
+.section-dark .container .process-grid,
+.section-dark .container .faq-list,
+.section-mid .container .offer-layout,
+.section-mid .container .who-grid {
+  width: 100%;
+  text-align: left;
+}
+
+/* ─── CARDS (dark bg → white text) ─── */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card-dark {
+  background: #10121E;
+  border: 1px solid #1E2035;
+  border-radius: 14px;
+  padding: 32px 26px;
+  transition: border-color 0.25s, transform 0.2s;
+}
+
+.card-dark:hover { border-color: rgba(123,92,250,0.4); transform: translateY(-3px); }
+
+.card-icon {
+  width: 46px; height: 46px;
+  background: rgba(123,92,250,0.1);
+  border: 1px solid rgba(123,92,250,0.25);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.card-title { font-size: 17px; font-weight: 700; color: #FFFFFF; margin-bottom: 10px; line-height: 1.3; letter-spacing: -0.3px; }
+.card-body  { font-size: 14px; font-weight: 400; color: #6A72A0; line-height: 1.75; }
+
+/* ─── OFFER SECTION (mid dark → white text) ─── */
+.offer-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 48px;
+  align-items: start;
+}
+
+.offer-table {
+  border: 1px solid #1E2035;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.offer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid #1E2035;
+  background: #10121E;
+  gap: 20px;
+  transition: background 0.2s;
+}
+
+.offer-row:last-child { border-bottom: none; }
+.offer-row:hover { background: #14162A; }
+
+.offer-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #C8CFEA; /* light on dark */
+}
+
+.check {
+  width: 20px; height: 20px;
+  background: rgba(34,216,122,0.1);
+  border: 1px solid rgba(34,216,122,0.3);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: #22D87A;
+  flex-shrink: 0;
+}
+
+.offer-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3A4060; /* dimmed strikethrough */
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.offer-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 22px;
+  background: rgba(123,92,250,0.08);
+  border-top: 1px solid rgba(123,92,250,0.2);
+  gap: 20px;
+}
+
+.offer-total-label { font-size: 12px; font-weight: 700; color: #9B84FB; letter-spacing: 1px; text-transform: uppercase; }
+.offer-total-price { font-size: 16px; font-weight: 800; color: #3A4060; text-decoration: line-through; }
+
+/* PRICE CARD (dark → white) */
+.price-card {
+  background: #0B0D17;
+  border: 1px solid rgba(123,92,250,0.35);
+  border-radius: 18px;
+  padding: 36px 30px;
+  position: sticky;
+  top: 84px;
+  box-shadow: 0 0 60px rgba(123,92,250,0.1);
+}
+
+.price-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9B84FB; margin-bottom: 12px; }
+.price-num { font-size: 76px; font-weight: 800; letter-spacing: -3px; color: #FFFFFF; line-height: 1; margin-bottom: 6px; }
+.price-period { font-size: 13px; color: #6A72A0; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid #1E2035; }
+
+.price-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+.price-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #C8CFEA; /* readable white on dark */
+}
+
+.price-list li::before {
+  content: '✓';
+  width: 18px; height: 18px;
+  background: rgba(34,216,122,0.1);
+  border: 1px solid rgba(34,216,122,0.3);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: #22D87A;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 18px;
+}
+
+.price-cta {
+  display: block;
+  text-align: center;
+  background: #7B5CFA;
+  color: #FFFFFF; /* white on purple */
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.price-cta:hover { background: #9B84FB; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(123,92,250,0.4); }
+
+/* ─── GUARANTEE (purple-tinted dark → white text) ─── */
+.guarantee-section {
+  background: linear-gradient(135deg, rgba(123,92,250,0.1) 0%, #0B0D17 60%);
+  border-top: 1px solid rgba(123,92,250,0.15);
+  border-bottom: 1px solid rgba(123,92,250,0.15);
+  padding: 0;
+}
+
+.guarantee-section .container {
+  padding: 80px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 36px;
+}
+
+.g-circle {
+  width: 170px; height: 170px;
+  border: 2px solid rgba(123,92,250,0.4);
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  background: rgba(123,92,250,0.08);
+}
+
+.g-num { font-size: 60px; font-weight: 800; letter-spacing: -3px; color: #FFFFFF; line-height: 1; }
+.g-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9B84FB; margin-top: 4px; line-height: 1.4; }
+
+.g-text h2 { font-size: clamp(26px, 4vw, 46px); font-weight: 800; letter-spacing: -1.5px; color: #FFFFFF; line-height: 1.1; margin-bottom: 16px; }
+.g-text h2 .acc { color: #9B84FB; }
+.g-text p { font-size: 16px; font-weight: 400; color: #6A72A0; max-width: 520px; line-height: 1.75; margin: 0 auto; }
+
+/* ─── PROCESS (dark → white text) ─── */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.process-card {
+  background: #10121E;
+  border: 1px solid #1E2035;
+  border-radius: 14px;
+  padding: 32px 26px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s;
+}
+
+.process-card:hover { border-color: rgba(123,92,250,0.4); transform: translateY(-3px); }
+
+.pc-step {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #9B84FB;
+  background: rgba(123,92,250,0.12);
+  border: 1px solid rgba(123,92,250,0.25);
+  border-radius: 6px;
+  padding: 4px 10px;
+  margin-bottom: 20px;
+}
+
+.pc-title { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; color: #FFFFFF; margin-bottom: 10px; }
+.pc-body  { font-size: 14px; font-weight: 400; color: #6A72A0; line-height: 1.75; }
+
+/* ─── WHO (dark → white text) ─── */
+.who-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.who-item {
+  background: #10121E;
+  border: 1px solid #1E2035;
+  border-radius: 10px;
+  padding: 16px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #C8CFEA; /* readable on dark */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  cursor: default;
+}
+
+.who-item:hover { border-color: rgba(123,92,250,0.4); background: rgba(123,92,250,0.07); transform: translateY(-2px); }
+
+/* ─── FAQ (dark → white text) ─── */
+.faq-list { max-width: 780px; display: flex; flex-direction: column; gap: 10px; }
+
+.faq-item {
+  background: #10121E;
+  border: 1px solid #1E2035;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.faq-item:hover, .faq-item.open { border-color: rgba(123,92,250,0.4); }
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px;
+  gap: 16px;
+}
+
+.faq-q-t { font-size: 15px; font-weight: 600; color: #FFFFFF; } /* white on dark */
+
+.faq-icon {
+  width: 26px; height: 26px;
+  background: rgba(123,92,250,0.12);
+  border: 1px solid rgba(123,92,250,0.25);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: #9B84FB;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.2s;
+  line-height: 1;
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); background: #7B5CFA; color: #FFFFFF; }
+
+.faq-a {
+  display: none;
+  padding: 0 26px 22px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6A72A0; /* muted but readable on dark bg */
+  line-height: 1.75;
+  border-top: 1px solid #1E2035;
+  padding-top: 18px;
+}
+
+.faq-item.open .faq-a { display: block; }
+
+/* ─── CTA (dark → white text) ─── */
+.cta-section {
+  background: #10121E;
+  padding: 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #1E2035;
+}
+
+.cta-section .container {
+  padding: 120px 40px;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,92,250,0.14) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cta-inner { position: relative; z-index: 2; }
+
+.cta-h {
+  font-size: clamp(40px, 6.5vw, 78px);
+  font-weight: 800;
+  letter-spacing: -2.5px;
+  color: #FFFFFF;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.cta-h .acc { color: #9B84FB; }
+.cta-sub { font-size: 17px; font-weight: 400; color: #6A72A0; max-width: 460px; margin: 0 auto 44px; line-height: 1.75; }
+.cta-note { margin-top: 18px; font-size: 13px; color: #4A5070; }
+
+/* ─── FOOTER (darkest → white text) ─── */
+footer {
+  background: #08090F;
+  border-top: 1px solid #1E2035;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+footer .container {
+  padding: 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.footer-logo { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.5px; }
+.footer-logo span { color: #8B6FFA; }
+.footer-copy { font-size: 13px; color: #4A5070; }
+
+/* ─── REVEAL ─── */
+.r { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.r.v { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.05s; } .d2 { transition-delay: 0.12s; }
+.d3 { transition-delay: 0.19s; } .d4 { transition-delay: 0.26s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  nav .container { padding: 0 20px; }
+  .hero .container { grid-template-columns: 1fr; padding: 64px 20px; }
+  .hero-right { display: none; }
+  .nav-links li:not(:last-child) { display: none; }
+  .section-dark .container, .section-mid .container { padding: 72px 20px; }
+  .guarantee-section .container { padding: 60px 20px; }
+  .cta-section .container { padding: 80px 20px; }
+  footer .container { padding: 28px 20px; }
+  .grid-4, .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .who-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .offer-layout { grid-template-columns: 1fr; }
+  .price-card { position: static; }
+}
+
+@media (max-width: 640px) {
+  .grid-4, .process-grid, .who-grid { grid-template-columns: 1fr; }
+  .guarantee-section .container { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV — dark bg, white text -->
+<nav>
+  <div class="container">
+    <div class="logo">Voiden</div>
+    <ul class="nav-links">
+      <li><a href="#offer">Offer</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://buy.stripe.com/aFa3cx77f8TqeYQ9FA2wU05" class="nav-btn">Get Started Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO — dark bg, white text -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-left">
+    <div class="badge"><span class="badge-dot"></span>Google Ads for Local Business</div>
+    <h1 style="opacity:0; animation: up 0.7s 0.1s forwards;">
+      Get More<br>
+      <span class="accent">Customers.</span><br>
+      Guaranteed.
+    </h1>
+    <p style="opacity:0; animation: up 0.7s 0.2s forwards;">
+      We run <strong>Done-For-You Google Ads</strong> that put your business in front of people actively searching for what you offer. More calls, bookings, and walk-ins — <strong>flat €500/month.</strong>
+    </p>
+    <div class="hero-btns" style="opacity:0; animation: up 0.7s 0.3s forwards;">
+      <a href="https://buy.stripe.com/aFa3cx77f8TqeYQ9FA2wU05" class="btn-purple">Get Started Now →</a>
+      <a href="https://calendly.com/danizavate/strategy-call-google-ads" class="btn-ghost">Book a Free Strategy Call</a>
+    </div>
+    <p style="font-size: 13px; color: #A0A8C8; margin-top: -56px;">No results in 30 days = full refund. Zero risk.</p>
+    <div class="stats-bar" style="opacity:0; animation: up 0.7s 0.4s forwards;">
+      <div class="stat-cell">
+        <div class="stat-n"><span class="acc">500€</span></div>
+        <div class="stat-l">Flat monthly rate</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n"><span class="acc">48h</span></div>
+        <div class="stat-l">From call to live</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n" style="white-space: nowrap;"><span class="acc">30-Days</span></div>
+        <div class="stat-l">Money-back Guarantee</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n"><span class="acc">0</span></div>
+        <div class="stat-l">Long-term contracts</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right" style="opacity:0; animation: up 0.9s 0.5s forwards;">
+    <svg viewBox="0 0 440 520" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:480px; height: 520px;">
+      <defs>
+        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7B5CFA" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#7B5CFA" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#5B3CE8"/>
+          <stop offset="100%" stop-color="#B8A0FF"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Background card -->
+      <rect x="20" y="20" width="400" height="480" rx="20" fill="#10121E" stroke="#1E2035" stroke-width="1"/>
+
+      <!-- Title inside card -->
+      <text x="240" y="58" font-family="Manrope,sans-serif" font-size="13" font-weight="600" fill="#6A72A0" text-anchor="middle">Customer Growth</text>
+
+      <!-- Grid lines -->
+      <line x1="60" y1="80" x2="60" y2="420" stroke="#1E2035" stroke-width="1"/>
+      <line x1="60" y1="420" x2="400" y2="420" stroke="#1E2035" stroke-width="1"/>
+      <line x1="60" y1="352" x2="400" y2="352" stroke="#1E2035" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="60" y1="284" x2="400" y2="284" stroke="#1E2035" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="60" y1="216" x2="400" y2="216" stroke="#1E2035" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="60" y1="148" x2="400" y2="148" stroke="#1E2035" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="60" y1="80" x2="400" y2="80" stroke="#1E2035" stroke-width="1" stroke-dasharray="4,4"/>
+
+      <!-- Y axis labels -->
+      <text x="50" y="424" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="end">0</text>
+      <text x="50" y="356" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="end">25</text>
+      <text x="50" y="288" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="end">50</text>
+      <text x="50" y="220" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="end">75</text>
+      <text x="50" y="152" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="end">100</text>
+      <text x="50" y="84" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="end">125</text>
+
+      <!-- X axis labels -->
+      <text x="95" y="440" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="middle">Jan</text>
+      <text x="155" y="440" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="middle">Feb</text>
+      <text x="215" y="440" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="middle">Mar</text>
+      <text x="275" y="440" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="middle">Apr</text>
+      <text x="335" y="440" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="middle">May</text>
+      <text x="390" y="440" font-family="Manrope,sans-serif" font-size="11" fill="#3A4060" text-anchor="middle">Jun</text>
+
+      <!-- Area fill -->
+      <path d="M 65 400 C 95 385, 125 365, 155 340 C 185 315, 200 290, 215 255 C 230 220, 252 190, 275 160 C 298 130, 318 112, 335 100 C 352 88, 370 82, 390 74 L 390 420 L 65 420 Z" fill="url(#chartGrad)"/>
+
+      <!-- Main line -->
+      <path d="M 65 400 C 95 385, 125 365, 155 340 C 185 315, 200 290, 215 255 C 230 220, 252 190, 275 160 C 298 130, 318 112, 335 100 C 352 88, 370 82, 390 74" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+
+      <!-- Data points -->
+      <circle cx="65" cy="400" r="5" fill="#7B5CFA" stroke="#0B0D17" stroke-width="2"/>
+      <circle cx="155" cy="340" r="5" fill="#7B5CFA" stroke="#0B0D17" stroke-width="2"/>
+      <circle cx="215" cy="255" r="5" fill="#7B5CFA" stroke="#0B0D17" stroke-width="2"/>
+      <circle cx="275" cy="160" r="5" fill="#7B5CFA" stroke="#0B0D17" stroke-width="2"/>
+      <circle cx="335" cy="100" r="5" fill="#9B84FB" stroke="#0B0D17" stroke-width="2"/>
+      <circle cx="390" cy="74" r="7" fill="#B8A0FF" stroke="#0B0D17" stroke-width="2"/>
+
+      <!-- Tooltip on last point -->
+      <rect x="348" y="46" width="76" height="30" rx="8" fill="#7B5CFA"/>
+      <text x="386" y="66" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">+124%</text>
+
+      <!-- Bottom stat pills -->
+      <rect x="36" y="454" width="130" height="28" rx="8" fill="rgba(123,92,250,0.12)" stroke="rgba(123,92,250,0.3)" stroke-width="1"/>
+      <circle cx="52" cy="468" r="5" fill="#22D87A"/>
+      <text x="62" y="472" font-family="Manrope,sans-serif" font-size="11" font-weight="600" fill="#22D87A">↑ Growing fast</text>
+
+      <rect x="180" y="454" width="130" height="28" rx="8" fill="rgba(123,92,250,0.12)" stroke="rgba(123,92,250,0.3)" stroke-width="1"/>
+      <text x="245" y="472" font-family="Manrope,sans-serif" font-size="11" font-weight="600" fill="#9B84FB" text-anchor="middle">📞 +47 calls/mo</text>
+
+      <rect x="324" y="454" width="96" height="28" rx="8" fill="rgba(34,216,122,0.08)" stroke="rgba(34,216,122,0.25)" stroke-width="1"/>
+      <text x="372" y="472" font-family="Manrope,sans-serif" font-size="11" font-weight="600" fill="#22D87A" text-anchor="middle">ROI 6.2x</text>
+    </svg>
+  </div>
+  </div><!-- end .container -->
+</section>
+
+<!-- MARQUEE — purple bg, white text -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">More Customers</span>
+    <span class="marquee-item">More Calls</span>
+    <span class="marquee-item">More Bookings</span>
+    <span class="marquee-item">Done For You</span>
+    <span class="marquee-item">€500 Per Month</span>
+    <span class="marquee-item">No Contracts</span>
+    <span class="marquee-item">30-Days Guarantee</span>
+    <span class="marquee-item">Live in 48h</span>
+    <span class="marquee-item">More Customers</span>
+    <span class="marquee-item">More Calls</span>
+    <span class="marquee-item">More Bookings</span>
+    <span class="marquee-item">Done For You</span>
+    <span class="marquee-item">€500 Per Month</span>
+    <span class="marquee-item">No Contracts</span>
+    <span class="marquee-item">30-Days Guarantee</span>
+    <span class="marquee-item">Live in 48h</span>
+  </div>
+</div>
+
+<!-- PROBLEM — dark bg, white text -->
+<section class="section-dark">
+  <div class="container">
+  <h2 class="h2-dark r">Your competitors are getting<br><span class="acc">your customers</span> every day.</h2>
+  <p class="sub-dark r">Right now someone in your city is searching for exactly what you offer. If you're not at the top of Google, your competitor gets that call.</p>
+  <div class="grid-4">
+    <div class="card-dark r d1">
+      <div class="card-icon">🔍</div>
+      <div class="card-title">They Search.<br>You're Invisible.</div>
+      <p class="card-body">Your competitor shows up first. You don't. They get the call, the booking, the customer — even if you're better.</p>
+    </div>
+    <div class="card-dark r d2">
+      <div class="card-icon">💸</div>
+      <div class="card-title">Wasted Budget,<br>Zero Results</div>
+      <p class="card-body">Most local businesses waste 60–80% of their ad spend through poor campaign setup. Money gone with nothing to show.</p>
+    </div>
+    <div class="card-dark r d3">
+      <div class="card-icon">⏰</div>
+      <div class="card-title">No Time to Learn It</div>
+      <p class="card-body">Running a business is a full-time job. Mastering Google Ads properly takes months. You need customers now.</p>
+    </div>
+    <div class="card-dark r d4">
+      <div class="card-icon">📵</div>
+      <div class="card-title">Word of Mouth Isn't Enough</div>
+      <p class="card-body">Referrals are unpredictable. You need a reliable system that delivers new customers every single month.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- PROCESS — dark bg, white text -->
+<section class="section-dark" id="process">
+  <div class="container">
+  <div class="r"><div class="tag">How It Works</div></div>
+  <h2 class="h2-dark r">Live in <span class="acc">48h.</span> Results in 30 days.</h2>
+  <p class="sub-dark r">Four simple steps from first conversation to customers calling your phone.</p>
+  <div class="process-grid">
+    <div class="process-card r d1">
+      <div class="pc-step">Step 01</div>
+      <div class="pc-title">Strategy Call</div>
+      <p class="pc-body">30 minutes. We learn your business, your customers, your goals. We build your keyword and targeting strategy together.</p>
+    </div>
+    <div class="process-card r d2">
+      <div class="pc-step">Step 02</div>
+      <div class="pc-title">We Build It</div>
+      <p class="pc-body">Full campaign built in 48 hours. Ads written, keywords researched, conversion tracking configured. Ready to launch.</p>
+    </div>
+    <div class="process-card r d3">
+      <div class="pc-step">Step 03</div>
+      <div class="pc-title">Go Live</div>
+      <p class="pc-body">Your ads appear at the top of Google. The phone starts ringing. Every call, click, and booking tracked from day one.</p>
+    </div>
+    <div class="process-card r d4">
+      <div class="pc-step">Step 04</div>
+      <div class="pc-title">Optimize & Scale</div>
+      <p class="pc-body">Every week we cut waste and scale winners. Results compound — Month 3 always beats Month 1.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- OFFER — mid dark bg, white text -->
+<section class="section-mid" id="offer">
+  <div class="container">
+  <h2 class="h2-dark r">Everything included.<br><span class="acc">One flat price.</span></h2>
+  <p class="sub-dark r">No hidden fees. No retainer traps. A complete done-for-you Google Ads service at a price local businesses can afford.</p>
+  <div class="offer-layout">
+    <div class="r">
+      <div class="offer-table">
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>Full Google Ads Campaign Setup (keywords, targeting, copy)</div><div class="offer-price">€800</div></div>
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>Weekly Optimization & Bid Management</div><div class="offer-price">€600</div></div>
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>Conversion Tracking (calls, forms, bookings)</div><div class="offer-price">€400</div></div>
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>Monthly Performance Report & Strategy Call</div><div class="offer-price">€300</div></div>
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>New Ad Copywriting & A/B Testing Every Month</div><div class="offer-price">€400</div></div>
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>Competitor & Local Market Analysis</div><div class="offer-price">€300</div></div>
+        <div class="offer-row"><div class="offer-name"><div class="check">✓</div>Landing Page Conversion Recommendations</div><div class="offer-price">€200</div></div>
+      </div>
+      <div class="offer-total" style="border-radius: 0 0 14px 14px; border: 1px solid rgba(123,92,250,0.2); border-top: none;">
+        <div class="offer-total-label">Total Real Value</div>
+        <div class="offer-total-price">€3,000 / month</div>
+      </div>
+    </div>
+    <div class="price-card r">
+      <div class="price-label">Your Investment</div>
+      <div class="price-num">€500</div>
+      <div class="price-period">per month · cancel anytime</div>
+      <ul class="price-list">
+        <li>No setup fees</li>
+        <li>No long-term contracts</li>
+        <li>No hidden charges</li>
+        <li>30-Days money-back guarantee</li>
+        <li>Live within 48h</li>
+      </ul>
+      <a href="https://buy.stripe.com/aFa3cx77f8TqeYQ9FA2wU05" class="price-cta">Get Started Now →</a>
+      <p style="font-size: 12px; color: #A0A8C8; text-align: center; margin-top: 12px;">No results in 30 days = full refund. Zero risk.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — dark bg -->
+<section class="section-dark">
+  <div class="container">
+    <div class="r"><div class="tag">What Clients Say</div></div>
+    <h2 class="h2-dark r">Real results from<br><span class="acc">real local businesses.</span></h2>
+    <p class="sub-dark r">Here's what happened when local businesses stopped losing customers to competitors on Google.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; text-align: left;">
+
+      <div class="card-dark r d1" style="padding: 36px 30px; display:flex; flex-direction:column; gap:20px;">
+        <div><span style="color:#F5A623; font-size:16px;">★★★★★</span></div>
+        <p style="font-size:15px; font-weight:400; color:#C8CFEA; line-height:1.75; flex:1;">"Within the first 2 weeks we were getting 3–4 calls per day from new customers. Before we had nothing. The ROI was obvious from month one."</p>
+        <div style="display:flex; align-items:center; gap:14px; padding-top:16px; border-top:1px solid #1E2035;">
+          <div style="width:44px; height:44px; border-radius:50%; background:rgba(123,92,250,0.2); border:1px solid rgba(123,92,250,0.3); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🍕</div>
+          <div>
+            <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Marco R.</div>
+            <div style="font-size:12px; color:#6A72A0;">Owner, Pizzeria Roma · Munich</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-dark r d2" style="padding: 36px 30px; display:flex; flex-direction:column; gap:20px; border-color: rgba(123,92,250,0.4);">
+        <div><span style="color:#F5A623; font-size:16px;">★★★★★</span></div>
+        <p style="font-size:15px; font-weight:400; color:#C8CFEA; line-height:1.75; flex:1;">"We tried Google Ads alone and wasted €800 in 3 months. With Voiden we got 22 new patient bookings in the first month. Completely different result."</p>
+        <div style="display:flex; align-items:center; gap:14px; padding-top:16px; border-top:1px solid #1E2035;">
+          <div style="width:44px; height:44px; border-radius:50%; background:rgba(123,92,250,0.2); border:1px solid rgba(123,92,250,0.3); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🦷</div>
+          <div>
+            <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Dr. Sarah M.</div>
+            <div style="font-size:12px; color:#6A72A0;">Dentist, Dental Schön · Berlin</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-dark r d3" style="padding: 36px 30px; display:flex; flex-direction:column; gap:20px;">
+        <div><span style="color:#F5A623; font-size:16px;">★★★★★</span></div>
+        <p style="font-size:15px; font-weight:400; color:#C8CFEA; line-height:1.75; flex:1;">"I was sceptical because €500 seemed too cheap for real results. But we doubled our new member sign-ups in 6 weeks. Best marketing investment we've ever made."</p>
+        <div style="display:flex; align-items:center; gap:14px; padding-top:16px; border-top:1px solid #1E2035;">
+          <div style="width:44px; height:44px; border-radius:50%; background:rgba(123,92,250,0.2); border:1px solid rgba(123,92,250,0.3); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">💪</div>
+          <div>
+            <div style="font-size:14px; font-weight:700; color:#FFFFFF;">Thomas K.</div>
+            <div style="font-size:12px; color:#6A72A0;">Manager, FitLife Studio · Hamburg</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MEET DANIEL — mid dark bg -->
+<section class="section-mid">
+  <div class="container">
+    <div class="r"><div class="tag">Who's Behind This</div></div>
+    <h2 class="h2-dark r">Not an agency.<br><span class="acc">A person who gets it.</span></h2>
+    <p class="sub-dark r">Local business owners don't need another faceless marketing company. They need someone who's actually been inside a local business.</p>
+
+    <div class="r" style="display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; width: 100%; text-align: left; margin-top: 8px;">
+
+      <!-- Left: Avatar card -->
+      <div class="card-dark" style="padding: 40px 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; border-color: rgba(123,92,250,0.35); box-shadow: 0 0 48px rgba(123,92,250,0.08);">
+        <div style="width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #1A1535 0%, #0D0D1F 100%); border: 2px solid rgba(123,92,250,0.4); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 32px rgba(123,92,250,0.15);">
+          <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" width="140" height="140">
+            <defs>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D4956A"/>
+                <stop offset="100%" stop-color="#B8784A"/>
+              </linearGradient>
+              <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4A35A0"/>
+                <stop offset="100%" stop-color="#2A1F70"/>
+              </linearGradient>
+              <linearGradient id="laptopGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E2242"/>
+                <stop offset="100%" stop-color="#10121E"/>
+              </linearGradient>
+              <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(123,92,250,0.2)"/>
+                <stop offset="100%" stop-color="rgba(123,92,250,0)"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Background glow -->
+            <ellipse cx="70" cy="110" rx="55" ry="30" fill="url(#glowGrad)"/>
+
+            <!-- Torso / shirt -->
+            <path d="M28 140 Q30 100 50 92 Q60 88 70 88 Q80 88 90 92 Q110 100 112 140Z" fill="url(#shirtGrad)"/>
+
+            <!-- Neck -->
+            <rect x="63" y="72" width="14" height="20" rx="4" fill="url(#skinGrad)"/>
+
+            <!-- Head -->
+            <ellipse cx="70" cy="58" rx="22" ry="24" fill="url(#skinGrad)"/>
+
+            <!-- Hair -->
+            <path d="M48 50 Q48 30 70 28 Q92 30 92 50 Q88 38 70 36 Q52 38 48 50Z" fill="#1A1208"/>
+            <path d="M48 50 Q46 44 48 40 Q52 34 52 38Z" fill="#1A1208"/>
+            <path d="M92 50 Q94 44 92 40 Q88 34 88 38Z" fill="#1A1208"/>
+
+            <!-- Ear left -->
+            <ellipse cx="48" cy="58" rx="4" ry="6" fill="url(#skinGrad)"/>
+            <!-- Ear right -->
+            <ellipse cx="92" cy="58" rx="4" ry="6" fill="url(#skinGrad)"/>
+
+            <!-- Eyes -->
+            <ellipse cx="62" cy="56" rx="3.5" ry="4" fill="#fff"/>
+            <ellipse cx="78" cy="56" rx="3.5" ry="4" fill="#fff"/>
+            <circle cx="63" cy="57" r="2.2" fill="#1A1208"/>
+            <circle cx="79" cy="57" r="2.2" fill="#1A1208"/>
+            <circle cx="64" cy="56" r="0.8" fill="white"/>
+            <circle cx="80" cy="56" r="0.8" fill="white"/>
+
+            <!-- Eyebrows -->
+            <path d="M58 50 Q62 48 66 50" stroke="#1A1208" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M74 50 Q78 48 82 50" stroke="#1A1208" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Nose -->
+            <path d="M68 60 Q70 65 72 60" stroke="#B8784A" stroke-width="1" fill="none" stroke-linecap="round"/>
+
+            <!-- Mouth - subtle smile -->
+            <path d="M63 70 Q70 75 77 70" stroke="#9A5A30" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Arms -->
+            <path d="M30 140 Q28 115 32 105 Q38 95 50 92" stroke="url(#shirtGrad)" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path d="M110 140 Q112 115 108 105 Q102 95 90 92" stroke="url(#shirtGrad)" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+            <!-- Hands -->
+            <ellipse cx="34" cy="108" rx="9" ry="6" fill="url(#skinGrad)" transform="rotate(-20 34 108)"/>
+            <ellipse cx="106" cy="108" rx="9" ry="6" fill="url(#skinGrad)" transform="rotate(20 106 108)"/>
+
+            <!-- Laptop screen -->
+            <rect x="38" y="95" width="64" height="38" rx="4" fill="url(#laptopGrad)" stroke="rgba(123,92,250,0.3)" stroke-width="1"/>
+            <!-- Screen glow -->
+            <rect x="40" y="97" width="60" height="34" rx="3" fill="#0B0D17"/>
+            <!-- Code lines on screen -->
+            <rect x="44" y="101" width="24" height="2.5" rx="1" fill="#7B5CFA" opacity="0.9"/>
+            <rect x="44" y="106" width="36" height="2.5" rx="1" fill="#9B84FB" opacity="0.7"/>
+            <rect x="44" y="111" width="16" height="2.5" rx="1" fill="#22D87A" opacity="0.8"/>
+            <rect x="44" y="116" width="30" height="2.5" rx="1" fill="#7B5CFA" opacity="0.6"/>
+            <rect x="44" y="121" width="20" height="2.5" rx="1" fill="#9B84FB" opacity="0.7"/>
+            <!-- Cursor blink -->
+            <rect x="70" y="121" width="2" height="2.5" rx="0.5" fill="#fff" opacity="0.9"/>
+
+            <!-- Laptop base -->
+            <rect x="34" y="132" width="72" height="5" rx="2.5" fill="#14162A"/>
+
+            <!-- Purple glow reflection -->
+            <ellipse cx="70" cy="137" rx="30" ry="3" fill="rgba(123,92,250,0.2)"/>
+          </svg>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 20px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.5px;">Daniel Zavate</div>
+          <div style="font-size: 13px; color: #6A72A0; margin-top: 6px; line-height: 1.5;">Google Ads Specialist</div>
+        </div>
+        <div style="width: 100%; height: 1px; background: #1E2035;"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #C8CFEA;">
+            <span style="width: 20px; height: 20px; background: rgba(123,92,250,0.12); border: 1px solid rgba(123,92,250,0.25); border-radius: 5px; display:flex; align-items:center; justify-content:center; font-size:10px; color:#9B84FB; flex-shrink:0;">✓</span>
+            10+ years in local business
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #C8CFEA;">
+            <span style="width: 20px; height: 20px; background: rgba(123,92,250,0.12); border: 1px solid rgba(123,92,250,0.25); border-radius: 5px; display:flex; align-items:center; justify-content:center; font-size:10px; color:#9B84FB; flex-shrink:0;">✓</span>
+            Certified in Online Marketing
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #C8CFEA;">
+            <span style="width: 20px; height: 20px; background: rgba(123,92,250,0.12); border: 1px solid rgba(123,92,250,0.25); border-radius: 5px; display:flex; align-items:center; justify-content:center; font-size:10px; color:#9B84FB; flex-shrink:0;">✓</span>
+            30-Days money-back guarantee
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Bio + stats -->
+      <div style="display: flex; flex-direction: column; gap: 28px;">
+        <p style="font-size: 16px; font-weight: 400; color: #8A92B0; line-height: 1.85;">I've spent over 10 years working inside local businesses — pizzerias, coffee shops, restaurants across Germany and beyond. I know firsthand what it feels like to need a full room, a ringing phone, and consistent new customers walking through the door.</p>
+        <p style="font-size: 16px; font-weight: 400; color: #8A92B0; line-height: 1.85;">I built Voiden because most agencies are too expensive, too slow, and completely disconnected from the reality of running a local business. I keep it simple: flat fee, fast setup, real results — or your money back. No contracts, no bullshit.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+          <div class="card-dark" style="padding: 24px 20px; text-align: center;">
+            <div style="font-size: 36px; font-weight: 800; color: #9B84FB; letter-spacing: -1.5px; line-height:1;">50+</div>
+            <div style="font-size: 12px; font-weight: 500; color: #6A72A0; margin-top: 8px; line-height: 1.4;">Local businesses helped</div>
+          </div>
+          <div class="card-dark" style="padding: 24px 20px; text-align: center;">
+            <div style="font-size: 36px; font-weight: 800; color: #9B84FB; letter-spacing: -1.5px; line-height:1;">10+</div>
+            <div style="font-size: 12px; font-weight: 500; color: #6A72A0; margin-top: 8px; line-height: 1.4;">Years in local business</div>
+          </div>
+          <div class="card-dark" style="padding: 24px 20px; text-align: center;">
+            <div style="font-size: 36px; font-weight: 800; color: #9B84FB; letter-spacing: -1.5px; line-height:1;">6x</div>
+            <div style="font-size: 12px; font-weight: 500; color: #6A72A0; margin-top: 8px; line-height: 1.4;">Average client ROI</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE — dark purple-tinted bg, white text -->
+<section class="guarantee-section">
+  <div class="container">
+  <div class="g-circle r">
+    <div class="g-num">30</div>
+    <div class="g-label">Day<br>Guarantee</div>
+  </div>
+  <div class="g-text r">
+    <h2>No results in 30 days?<br><span class="acc">You pay nothing.</span></h2>
+    <p>If you don't see measurable growth — more calls, more clicks, more customers — within the first 30 days, we refund every cent. No questions asked. The risk is 100% ours.</p>
+  </div>
+  </div>
+</section>
+
+<!-- WHO — mid dark bg, white text -->
+<section class="section-mid" id="clients">
+  <div class="container">
+  <div class="r"><div class="tag">Who It's For</div></div>
+  <h2 class="h2-dark r">Built for local businesses<br>that need <span class="acc">customers now.</span></h2>
+  <p class="sub-dark r">If you serve local customers and need more of them — this is built for you.</p>
+  <div class="who-grid">
+    <div class="who-item r d1">🍕 Restaurants & Cafés</div>
+    <div class="who-item r d2">🦷 Dentists & Clinics</div>
+    <div class="who-item r d3">💪 Gyms & Studios</div>
+    <div class="who-item r d4">⚖️ Lawyers & Notaries</div>
+    <div class="who-item r">🔧 Tradesmen</div>
+    <div class="who-item r d1">💇 Salons & Beauty</div>
+    <div class="who-item r d2">🏠 Real Estate Agents</div>
+    <div class="who-item r d3">🚗 Auto Services</div>
+    <div class="who-item r d4">🏥 Physios & Therapists</div>
+    <div class="who-item r">🍽️ Catering & Events</div>
+  </div>
+  </div>
+</section>
+
+<!-- FAQ — dark bg, white text -->
+<section class="section-dark" id="faq">
+  <div class="container">
+  <div class="r"><div class="tag">FAQ</div></div>
+  <h2 class="h2-dark r">Frequently Asked <span class="acc">Questions.</span></h2>
+  <p class="sub-dark r">Everything you need to know before getting started.</p>
+  <div class="faq-list r">
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q"><span class="faq-q-t">Does €500 include the ad budget?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">No. The €500 is our management fee. Your ad spend goes directly to Google — we recommend starting with €300–500/month. You control it entirely and can adjust anytime.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q"><span class="faq-q-t">How quickly will I see results?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Most clients see their first calls and clicks within 48 hours of going live. Consistent, predictable lead flow typically develops within 30 days as we optimize the campaigns.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q"><span class="faq-q-t">What if I want to cancel?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Cancel anytime. No contracts, no penalties. We work month to month because results keep clients — not paperwork.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q"><span class="faq-q-t">Do I need a website?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">You need a landing page for the ads to send traffic to. If you don't have one, we can help you set up a simple, effective page or build one as an add-on service.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q"><span class="faq-q-t">Why only €500 when agencies charge €2,000+?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">We focus exclusively on local businesses with a tight, systematized process. Small roster, real results. Our low price is our confidence — we grow when you grow.</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- CTA — dark mid bg, white text -->
+<section class="cta-section" id="cta">
+  <div class="container">
+  <div class="cta-inner">
+    <div class="badge" style="margin-bottom: 28px;">🚀 Start Growing Today</div>
+    <h2 class="cta-h">Ready to get<br><span class="acc">more customers?</span></h2>
+    <p class="cta-sub">Book a free 15-minute strategy call. No pitch. No pressure. Just a clear plan for how Google Ads can work for your specific business.</p>
+    <a href="https://calendly.com/danizavate/strategy-call-google-ads" class="btn-purple" style="font-size: 16px; padding: 18px 44px;">Book a 15-Min Strategy Call →</a>
+    <p class="cta-note" style="margin-top: 16px; font-size: 14px; color: #A0A8C8;">No results in 30 days = full refund. Zero risk.</p>
+  </div>
+  </div>
+</section>
+
+<!-- FOOTER — darkest bg, muted text -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Voiden</div>
+    <div class="footer-copy">© 2026 Voiden · Google Ads for Local Businesses</div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('v'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -24px 0px' });
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
